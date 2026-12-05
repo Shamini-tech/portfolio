@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shamini S · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b12;--ink:#e6edf5;--mute:#93a4b8;--acc:#2ee6c5;--blue:#4da3ff;--violet:#7dd3fc;--line:rgba(110,160,210,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#070b12;color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1}a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#nebula{position:fixed;inset:0;z-index:-3;pointer-events:none;background:linear-gradient(rgba(77,163,255,.06) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(77,163,255,.06) 1px,transparent 1px) 0 0/44px 44px,radial-gradient(ellipse 50% 40% at 85% 15%,rgba(46,230,197,.12),transparent 70%),radial-gradient(ellipse 50% 45% at 10% 85%,rgba(77,163,255,.14),transparent 70%)}
+#glow{position:fixed;width:520px;height:520px;margin:-260px;border-radius:50%;left:75%;top:20%;background:radial-gradient(circle,rgba(46,230,197,.09),transparent 65%);z-index:-1;pointer-events:none;transition:left .5s ease-out,top .5s ease-out}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;background:radial-gradient(circle at 50% 35%,#0f2434,#070b12 70%);transition:opacity .8s,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}#intro h2{font-size:clamp(42px,9vw,82px)}
+.btn{display:inline-block;padding:13px 28px;border-radius:8px;border:1px solid var(--acc);font:700 14px Inter,sans-serif;cursor:pointer;background:var(--acc);color:#04120f;transition:box-shadow .3s,transform .3s}
+.btn:hover{box-shadow:0 0 34px rgba(46,230,197,.45);transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--acc)}
+#skip{background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:14px 6vw;background:rgba(7,11,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{letter-spacing:3px;color:var(--acc)}nav div{display:flex;gap:20px;font-size:13px;color:var(--mute);overflow-x:auto}nav a:hover{color:var(--acc);text-shadow:0 0 12px var(--acc)}
+section{max-width:1100px;margin:auto;padding:100px 24px 30px}
+</style>
+<div id="nebula"></div><canvas id="sky"></canvas><div id="glow"></div>
+<div id="intro"><div style="font:700 26px 'JetBrains Mono',monospace;color:var(--acc)">&lt;/&gt;</div><h2>Shamini S</h2><p style="color:var(--mute)">AI &amp; Data Science · Full Stack Development</p><button class="btn" id="enter">Enter Portfolio →</button><button id="skip">Skip intro</button></div>
+<nav><a href="#home"><b>&lt;SHAMINI.S /&gt;</b></a><div><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#recognition">Certifications</a><a href="#contact">Contact</a></div></nav>
+<style>
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px}
+.tag{font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(52px,7.5vw,92px);margin:10px 0 18px;background:linear-gradient(100deg,#fff,var(--acc),var(--blue),#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:250%}}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.term{border:1px solid var(--line);border-radius:12px;background:#0b121d;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 50px rgba(46,230,197,.12);font:13px/1.9 'JetBrains Mono',monospace;overflow:hidden;min-width:0}
+.bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}.bar i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.bar i+i{background:#ffd166}.bar i+i+i{background:#2ee6a0;margin-right:8px}
+.term pre{padding:18px;white-space:pre-wrap;min-height:300px;font:inherit;color:#c9d7e6}.k{color:var(--blue)}.v{color:var(--acc)}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats div{border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:13px}.stats strong{display:block;font:700 40px 'Space Grotesk',sans-serif;color:var(--acc)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:130px}.term{font-size:11.5px}.term pre{min-height:0}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="hero" id="home"><div><p class="tag">// AI &amp; Data Science · Full Stack Developer</p><h1>Shamini S</h1><p>I turn data and ideas into working products: from campus energy digital twins to AI agents and full stack web apps.</p><div class="row"><a class="btn" href="#projects">View Projects →</a><a class="btn ghost" href="#contact">Get In Touch</a></div></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i>developer.py</div><pre><span class="k">class</span> Developer:
+    name   = <span class="v">"Shamini S"</span>
+    degree = <span class="v">"B.Tech AI &amp; Data Science"</span>
+    focus  = [<span class="v">"AI/ML"</span>, <span class="v">"Data"</span>, <span class="v">"Full Stack"</span>]
+    stack  = [<span class="v">"Python"</span>, <span class="v">"React"</span>,
+              <span class="v">"FastAPI"</span>, <span class="v">"MongoDB"</span>]
+
+    <span class="k">def</span> status(self):
+        <span class="k">return</span> <span class="v">"Open to internships"</span></pre></div>
+<div class="stats"><div><strong>4</strong>Work experiences</div><div><strong>11</strong>Projects</div><div><strong>6</strong>Certifications</div><div><strong>2027</strong>Graduating</div></div></section>
+<style>
+h2.t{font-size:clamp(36px,6vw,56px);margin-bottom:34px}h2.t small{display:block;font:700 12px 'JetBrains Mono',monospace;letter-spacing:3px;color:var(--violet);margin-bottom:8px}
+.glass{background:rgba(16,26,40,.72);border:1px solid var(--line);border-radius:12px;padding:26px;backdrop-filter:blur(8px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}p{color:var(--mute)}
+.js .reveal{opacity:0;transform:translateY(30px)}.reveal{transition:opacity .7s,transform .7s,border-color .3s,box-shadow .3s}.js .reveal.in{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips span{font-size:12px;padding:4px 12px;border-radius:30px;border:1px solid var(--line);background:rgba(77,163,255,.1)}
+</style>
+<section id="about"><h2 class="t"><small>01 · ABOUT</small>Who I am</h2><div class="two"><div class="glass reveal"><p>I am a B.Tech Artificial Intelligence and Data Science student at Kumaraguru College of Technology, Coimbatore (2023–2027).</p><br><p>I enjoy building things end to end: preparing data, training models, writing APIs and shaping the interface people actually use. I am currently looking for internship opportunities.</p></div><div class="glass reveal"><p>📍 <b>Base:</b> Coimbatore, India</p><p>🎯 <b>Focus:</b> AI, Data Science, data analytics, full stack</p><p>🤖 <b>Exploring:</b> AI agents and digital twins</p></div></div></section>
+<style>
+ol{list-style:none;border-left:1px solid var(--line);margin-left:8px}ol li{position:relative;padding:0 0 38px 32px}
+ol li::before{content:'';position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:3px;background:var(--acc);color:var(--acc);text-shadow:0 0 14px var(--acc)}
+time{font-size:12px;color:var(--violet);letter-spacing:1px}h4{color:var(--blue);font-weight:500}
+</style>
+<section id="journey"><h2 class="t"><small>02 · JOURNEY</small>Experience &amp; education</h2><ol><li class="reveal"><time>Sep – Nov 2026</time><h3>Full Stack Intern</h3><h4>Kovaion Consulting India Pvt Ltd · R&amp;D Team</h4><p>Built the Student Database Management System and the Tongues translation app.</p></li><li class="reveal"><time>Sep – Oct 2026</time><h3>Logistics Data Analyst Intern</h3><h4>YuvaIntern · Remote</h4><p>Completed a four-week internship with four tasks.</p></li><li class="reveal"><time>Jan – Feb 2026</time><h3>Data Science &amp; Analytics Intern</h3><h4>Future Interns</h4><p>Completed three data science and analytics tasks.</p></li><li class="reveal"><time>Jul 2025 – Jan 2026</time><h3>Innovation Engineer</h3><h4>Forge Innovation and Ventures</h4></li><li class="reveal"><time>2023 – 2027</time><h3>B.Tech, Artificial Intelligence &amp; Data Science</h3><h4>Kumaraguru College of Technology, Coimbatore</h4></li></ol></section>
+<section id="skills"><h2 class="t"><small>03 · SKILLS</small>Tech stack</h2><div class="two"><div class="glass reveal"><h3>AI &amp; Data</h3><div class="chips"><span>Python</span><span>TensorFlow</span><span>LSTM</span><span>MediaPipe</span><span>pandas</span><span>seaborn</span><span>SQL</span></div></div><div class="glass reveal"><h3>Full Stack</h3><div class="chips"><span>React</span><span>Node.js</span><span>Express</span><span>FastAPI</span><span>Flask</span><span>MongoDB</span><span>Vite</span></div></div><div class="glass reveal"><h3>Agents &amp; IoT</h3><div class="chips"><span>CrewAI</span><span>LangGraph</span><span>MQTT</span><span>Streamlit</span><span>Plotly</span><span>Digital Twins</span></div></div><div class="glass reveal"><h3>Tools</h3><div class="chips"><span>Git &amp; GitHub</span><span>VS Code</span><span>PostgreSQL</span><span>SQLite</span><span>Render</span><span>Vercel</span></div></div></div></section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{grid-column:span 2;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:12px;border:1px solid var(--line);background:radial-gradient(260px circle at var(--x,100%) var(--y,0%),rgba(46,230,197,.13),transparent 70%),rgba(14,23,36,.82)}
+.card.wide{grid-column:span 3}.card:hover{border-color:var(--violet);box-shadow:0 0 36px rgba(46,230,197,.18)}
+.num{font:700 22px 'JetBrains Mono',monospace;color:var(--acc)}.num em{font:500 11px Inter,sans-serif;color:var(--violet);margin-left:8px;text-transform:uppercase;letter-spacing:1px}
+.card h3{line-height:1.35}.card p{font-size:14px}.links{display:flex;gap:18px;margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--acc)}
+@media(max-width:900px){.card,.card.wide{grid-column:span 3}}@media(max-width:620px){.card,.card.wide{grid-column:span 6}}
+</style>
+<section id="projects"><h2 class="t"><small>04 · PROJECTS</small>What I have built</h2><div class="grid">
+<article class="card reveal wide"><div class="num">01 <em>AI + IoT</em></div><h3>Smart Campus Energy Digital Twin</h3><p>A digital twin that forecasts campus energy use, flags anomalies and runs what-if and carbon scenarios on a live dashboard.</p><div class="chips"><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>Forecasting</span></div><div class="links"><a href="https://github.com/Shamini-tech/smart-campus-digital-twin" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal wide"><div class="num">02 <em>Full stack · live</em></div><h3>Student Database Management System</h3><p>A MERN application for managing student records, built during my R&D internship and deployed online.</p><div class="chips"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div><div class="links"><a href="https://student-database-management-system-crkf.onrender.com/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Shamini-tech/Student-Database-Management-System" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">03 <em>Full stack · live</em></div><h3>Tongues Translator</h3><p>A translation web app with a React front end, an Express API and a MongoDB data layer.</p><div class="chips"><span>React</span><span>Vite</span><span>Express</span><span>MongoDB</span></div><div class="links"><a href="https://tongues-translator.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Shamini-tech/tongues-translator" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">04 <em>AI agents</em></div><h3>Multi-Agent Systems</h3><p>Three agent workflows: a research assistant crew, a support triage graph and a content pipeline.</p><div class="chips"><span>CrewAI</span><span>LangGraph</span><span>Python</span></div><div class="links"><a href="https://github.com/Shamini-tech/multi-agent-portfolio" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">05 <em>AI product</em></div><h3>JobPilot</h3><p>A job application tracker with resume match scoring, skill gap hints and a Kanban board.</p><div class="chips"><span>MERN</span><span>JWT</span><span>Google sign-in</span></div><div class="links"></div></article>
+<article class="card reveal"><div class="num">06 <em>Mobile · backend</em></div><h3>Crop Recommendation &amp; Disease Detection</h3><p>A smart farming mobile app. I worked on the backend.</p><div class="chips"><span>Backend</span><span>Machine Learning</span></div><div class="links"><a href="https://github.com/Shamini-tech/crop-recomendation-and-disease-detection" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">07 <em>Web app</em></div><h3>GIE Rubric Management</h3><p>A system for managing evaluation rubrics.</p><div class="chips"><span>FastAPI</span><span>Python</span></div><div class="links"><a href="https://github.com/Shamini-tech/gie-dashboard" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">08 <em>Front end</em></div><h3>Drone Management Software</h3><p>An interface for managing drones in harbour operations.</p><div class="chips"><span>React</span></div><div class="links"><a href="https://github.com/Shamini-tech/Project_drone" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">09 <em>Data analytics</em></div><h3>Airbnb NYC 2019 Analysis</h3><p>Exploratory analysis of New York listings, with a companion SQL exploration.</p><div class="chips"><span>pandas</span><span>seaborn</span><span>SQLite</span></div><div class="links"><a href="https://github.com/Shamini-tech/Airbnb-Analysis-Capstone-Project" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">10 <em>SQL</em></div><h3>Swiggy Restaurant Analysis</h3><p>Answering restaurant and food delivery questions with SQL.</p><div class="chips"><span>SQL</span><span>SQLite</span></div><div class="links"><a href="https://github.com/Shamini-tech/swiggy-sql-analysis" target="_blank" rel="noopener">Code ↗</a></div></article>
+<article class="card reveal"><div class="num">11 <em>IoT · learning</em></div><h3>Digital Twin Mini Projects</h3><p>Smart room, water tank and live MQTT twins, built to learn the concept hands-on.</p><div class="chips"><span>Streamlit</span><span>Plotly</span><span>MQTT</span></div><div class="links"><a href="https://github.com/Shamini-tech/digital-twin-mini-projects" target="_blank" rel="noopener">Code ↗</a></div></article></div></section>
+<section id="recognition"><h2 class="t"><small>05 · CERTIFICATIONS</small>Courses &amp; credentials</h2><div class="two"><div class="glass reveal"><h3>🧠 Deep Learning Specialization</h3><p>DeepLearning.AI on Coursera · five courses · 2026</p><ul style="margin:12px 0 0 18px;color:var(--mute);font-size:14px"><li>Neural Networks and Deep Learning</li><li>Improving Deep Neural Networks</li><li>Structuring Machine Learning Projects</li><li>Convolutional Neural Networks</li><li>Sequence Models</li></ul></div><div class="glass reveal"><h3>☁️ AWS Artificial Intelligence Practitioner Learning Plan</h3><p>Completion certificate · November 2026</p></div><div class="glass reveal"><h3>📊 AI-Enhanced Data Analysis: From Raw Data to Deep Insights</h3><p>Specialization · Microsoft · September 2026</p></div><div class="glass reveal"><h3>🐍 Data Analysis Using Python</h3><p>University of Pennsylvania · September 2026</p></div><div class="glass reveal"><h3>📡 Edge Computing</h3><p>NPTEL · March 2025</p></div><div class="glass reveal"><h3>🌐 Google Cloud Foundations</h3><p>NPTEL · October 2024</p></div></div></section>
+<style>
+.end{text-align:center}.end .row{justify-content:center}footer{text-align:center;padding:50px 20px 30px;color:var(--mute);font-size:13px}
+</style>
+<section id="contact" class="end"><h2 class="t"><small>06 · CONTACT</small>Let's build something together</h2><p>Open to internships and collaborations.</p><div class="row"><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shaminisenthilkumar2005@gmail.com" target="_blank" rel="noopener">Email Me ✉</a><a class="btn ghost" href="https://linkedin.com/in/shamini-senthilkumar-043032291" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/Shamini-tech" target="_blank" rel="noopener">GitHub ↗</a></div><p style="margin-top:18px">shaminisenthilkumar2005@gmail.com <button id="copy" type="button" style="margin-left:8px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--acc);cursor:pointer">Copy</button></p></section>
+<footer>Designed &amp; built by Shamini S · AI &amp; Data Science</footer>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const close=()=>$('#intro').classList.add('gone');$('#enter').onclick=close;$('#skip').onclick=close;
+const c=$('#sky'),x=c.getContext('2d');let W,H,N=[],m={x:-999,y:-999};
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+N=Array.from({length:Math.min(90,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()-.5,b:Math.random()-.5}))}
+function line(p,q,max,col,al,t,i){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d>max)return;x.globalAlpha=(1-d/max)*al;x.strokeStyle=col;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();
+if(i%11==0){const f=(t*.0004+i*.13)%1;x.globalAlpha=.7*(1-d/max);x.fillStyle='#2ee6c5';x.fillRect(p.x+(q.x-p.x)*f-1.5,p.y+(q.y-p.y)*f-1.5,3,3)}}
+function draw(t){x.clearRect(0,0,W,H);
+N.forEach((p,i)=>{if(!calm){p.x=(p.x+p.a*.35+W)%W;p.y=(p.y+p.b*.35+H)%H}
+for(let j=i+1;j<N.length;j++)line(p,N[j],135,'#4da3ff',.3,t,i+j);line(p,m,180,'#2ee6c5',.6,t,1);
+x.globalAlpha=.55;x.fillStyle='#7dd3fc';x.beginPath();x.arc(p.x,p.y,1.7,0,7);x.fill()});
+x.globalAlpha=1;if(!calm)requestAnimationFrame(draw)}
+size();addEventListener('resize',()=>{size();if(calm)draw(0)});requestAnimationFrame(draw);
+addEventListener('pointermove',e=>{m={x:e.clientX,y:e.clientY};$('#glow').style.left=m.x+'px';$('#glow').style.top=m.y+'px'});
+document.querySelectorAll('.card').forEach(k=>k.onpointermove=e=>{const r=k.getBoundingClientRect();k.style.setProperty('--x',e.clientX-r.left+'px');k.style.setProperty('--y',e.clientY-r.top+'px')});
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>o.observe(e))}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView()});
+$('#copy').onclick=e=>{const b=e.target;navigator.clipboard.writeText('shaminisenthilkumar2005@gmail.com').then(()=>b.textContent='Copied ✓').catch(()=>b.textContent='Select the address to copy')};
+</script></body></html>
