@@ -122,7 +122,7 @@ $('#message').onsubmit=async e=>{e.preventDefault();const f=e.target,st=$('#stat
 if(!f.name.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)||!f.message.value.trim()){st.style.color='#ffd166';st.textContent='Please fill in your name, a valid email and a message.';return}
 if(f._honey.value)return;btn.disabled=true;btn.textContent='Sending...';st.textContent='';
 try{const r=await fetch('https://formsubmit.co/ajax/shaminisenthilkumar2005@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:f.name.value,email:f.email.value,message:f.message.value,_subject:'New portfolio message from '+f.name.value,_replyto:f.email.value,_captcha:'false',_template:'table'})});
-const d=await r.json();if(!r.ok||d.success==='false')throw 0;f.reset();st.style.color='#2ee6c5';st.textContent='Thank you! Your message was sent.'}
-catch(_){st.style.color='#ff8a8a';st.textContent='Could not send right now. Please email shaminisenthilkumar2005@gmail.com directly.'}
+const d=await r.json();if(!r.ok||d.success==='false')throw (d&&d.message)||0;f.reset();st.style.color='#2ee6c5';st.textContent='Thank you! Your message was sent.'}
+catch(_){st.style.color='#ff8a8a';st.textContent=(typeof _==='string'&&_?_+' ':'Could not send right now. ')+'You can also email shaminisenthilkumar2005@gmail.com directly.'}
 btn.disabled=false;btn.textContent='Send message →'};
 </script></body></html>
