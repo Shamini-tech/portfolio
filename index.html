@@ -128,18 +128,13 @@ if(!msg)return bad('Please type a message.');
 if(f._honey.value)return;
 btn.disabled=true;btn.textContent='Sending...';st.style.color='var(--mute)';st.textContent='';
 try{
-const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,email,message:msg,_subject:'New portfolio message from '+name,_replyto:email,_captcha:'false',_template:'table'})});
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'43cef1a3-14d7-4112-b775-b6f2563ed51f',name,email,message:msg,subject:'New portfolio message from '+name,from_name:'Portfolio contact form',replyto:email})});
 let d={};try{d=await r.json()}catch(_){}
-console.log('FormSubmit response',r.status,d);
-if(!r.ok||String(d.success)==='false')throw new Error(d.message||('HTTP '+r.status));
+console.log('Web3Forms response',r.status,d);
+if(!r.ok||d.success!==true)throw new Error(d.message||('HTTP '+r.status));
 f.reset();st.style.color='#2ee6c5';st.textContent='Thank you! Your message was sent.';
 }catch(err){
-console.error('Contact form error (AJAX):',err);
-try{
-const fd=new FormData();fd.append('name',name);fd.append('email',email);fd.append('message',msg);fd.append('_subject','New portfolio message from '+name);fd.append('_replyto',email);fd.append('_captcha','false');fd.append('_template','table');
-await fetch('https://formsubmit.co/'+MAIL,{method:'POST',mode:'no-cors',body:fd});
-f.reset();st.style.color='#2ee6c5';st.textContent='Thank you! Your message was sent.';btn.disabled=false;btn.textContent='Send message →';return;
-}catch(err2){console.error('Contact form error (fallback):',err2)}
+console.error('Contact form error:',err);
 
 const body=encodeURIComponent(msg+'\n\n— '+name+' ('+email+')');
 const link='https://mail.google.com/mail/?view=cm&to='+MAIL+'&su='+encodeURIComponent('Portfolio message from '+name)+'&body='+body;
